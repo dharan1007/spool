@@ -41,38 +41,28 @@ function workflowStrip() {
 function home(ctx) {
   var resume = ctx.resumePath;
   return [
-    "<section class='redesign-hero'>",
-      "<div class='redesign-hero-copy'>",
-        badge('Browser-local preparation + verified local execution'),
-        "<h1>Move messy data through a clear, controlled workflow.</h1>",
-        "<p>SPOOL separates every important decision: inspect the source, understand problems, approve the transformation, test it without committing, process the records, then validate the result. No mystery button and no hidden jump from upload to execution.</p>",
-        buttonRow([
-          route(resume, ctx.hasSource ? 'Resume current workflow →' : 'Start with a file →', 'redesign-button primary large'),
-          route('/how-it-works', 'See every stage', 'redesign-button secondary large')
-        ]),
-        "<div class='redesign-trust'><span>CSV + XLSX</span><span>50 MiB Browser Studio limit</span><span>Rows stay local</span></div>",
-      "</div>",
-      "<aside class='redesign-decision'>",
-        "<span class='redesign-label'>CHOOSE WHAT YOU NEED</span>",
-        route(resume, "<span class='redesign-choice-number'>01</span><div><strong>Prepare a dataset</strong><p>Inspect, transform, dry-run, process and export CSV/XLSX in Browser Studio.</p></div><b>Open Studio →</b>", 'redesign-choice primary-choice'),
-        route('/local-runner', "<span class='redesign-choice-number'>02</span><div><strong>Write to SQLite</strong><p>Use the verified Local Runner for customer-controlled production target mutation.</p></div><b>Open Local Runner →</b>", 'redesign-choice'),
-      "</aside>",
+    "<section class='redesign-hero redesign-hero-globe' aria-label='SPOOL introduction'>",
+      "<div class='hero-globe-stage' aria-hidden='true'><canvas class='hero-globe-canvas' data-spool-globe></canvas></div>",
+      "<div class='hero-glass-card'>",
+        "<div class='redesign-hero-copy'>",
+          badge('Browser-local preparation + verified local execution'),
+          "<h1>Move messy data through a clear, controlled workflow.</h1>",
+          "<p>SPOOL separates every important decision: inspect the source, understand problems, approve the transformation, test it without committing, process the records, then validate the result. No mystery button and no hidden jump from upload to execution.</p>",
+          buttonRow([route(resume, ctx.hasSource ? 'Resume current workflow →' : 'Start with a file →', 'redesign-button primary large'),route('/how-it-works','See every stage','redesign-button secondary large')]),
+          "<div class='redesign-trust'><span>CSV + XLSX</span><span>50 MiB Browser Studio limit</span><span>Rows stay local</span></div>",
+        "</div>",
+        "<aside class='redesign-decision'><span class='redesign-label'>CHOOSE WHAT YOU NEED</span>",
+          route(resume,"<span class='redesign-choice-number'>01</span><div><strong>Prepare a dataset</strong><p>Inspect, transform, dry-run, process and export CSV/XLSX in Browser Studio.</p></div><b>Open Studio →</b>",'redesign-choice primary-choice'),
+          route('/local-runner',"<span class='redesign-choice-number'>02</span><div><strong>Write to SQLite</strong><p>Use the verified Local Runner for customer-controlled production target mutation.</p></div><b>Open Local Runner →</b>",'redesign-choice'),
+        "</aside>",
+      "</div><div class='hero-globe-hint'><span></span> DRAG TO EXPLORE THE GLOBE</div>",
     "</section>",
-    "<section class='redesign-section'>",
-      "<div class='redesign-section-head'><div>", badge('THE BROWSER WORKFLOW'), "<h2>Seven pages. Seven jobs.</h2><p>Each page answers one question and ends with a clear next action. Processing cannot begin until the transformation has been explicitly tested.</p></div>",
-      route('/studio/original', 'Open step 1 →', 'redesign-button secondary'), "</div>",
-      workflowStrip(),
-    "</section>",
-    "<section class='redesign-section redesign-two-col'>",
-      "<article class='redesign-feature dark'><span>BROWSER STUDIO</span><h2>Prepare and validate before anything is committed.</h2><p>Use the website when you need to understand and transform a file. It supports CSV and XLSX, preserves explicit rejection evidence, and keeps the dataset inside the browser.</p>",
-      buttonRow([route('/studio/original', 'Start Browser Studio', 'redesign-button light'), route('/examples', 'View example evidence', 'redesign-button text')]), "</article>",
-      "<article class='redesign-feature'><span>LOCAL RUNNER</span><h2>Use a separate production path when the destination is SQLite.</h2><p>The CLI owns source snapshotting, target preflight, approval, fencing, reconciliation, verification and receipts. The hosted site does not receive customer database credentials.</p>",
-      buttonRow([route('/local-runner', 'See Local Runner', 'redesign-button secondary'), route('/security', 'Review safety boundaries', 'redesign-button text')]), "</article>",
-    "</section>",
-    "<section class='redesign-section redesign-callout'><div>", badge('NO DEAD ENDS'), "<h2>Every blocked state must tell you what happened and what you can do next.</h2><p>Invalid source → replace it. Ambiguous transformation → review the mapping. Failed dry test → inspect violations and revise. Paused processing → resume. Completed processing → validate and export.</p></div>",
-      route('/how-it-works', 'See state-by-state actions →', 'redesign-button secondary'), "</section>"
+    "<section class='redesign-section'><div class='redesign-section-head'><div>",badge('THE BROWSER WORKFLOW'),"<h2>Seven pages. Seven jobs.</h2><p>Each page answers one question and ends with a clear next action. Processing cannot begin until the transformation has been explicitly tested.</p></div>",route('/studio/original','Open step 1 →','redesign-button secondary'),"</div>",workflowStrip(),"</section>",
+    "<section class='redesign-section redesign-two-col'><article class='redesign-feature dark'><span>BROWSER STUDIO</span><h2>Prepare and validate before anything is committed.</h2><p>Use the website when you need to understand and transform a file. It supports CSV and XLSX, preserves explicit rejection evidence, and keeps the dataset inside the browser.</p>",buttonRow([route('/studio/original','Start Browser Studio','redesign-button light'),route('/examples','View example evidence','redesign-button text')]),"</article><article class='redesign-feature'><span>LOCAL RUNNER</span><h2>Use a separate production path when the destination is SQLite.</h2><p>The CLI owns source snapshotting, target preflight, approval, fencing, reconciliation, verification and receipts. The hosted site does not receive customer database credentials.</p>",buttonRow([route('/local-runner','See Local Runner','redesign-button secondary'),route('/security','Review safety boundaries','redesign-button text')]),"</article></section>",
+    "<section class='redesign-section redesign-callout'><div>",badge('NO DEAD ENDS'),"<h2>Every blocked state must tell you what happened and what you can do next.</h2><p>Invalid source → replace it. Ambiguous transformation → review the mapping. Failed dry test → inspect violations and revise. Paused processing → resume. Completed processing → validate and export.</p></div>",route('/how-it-works','See state-by-state actions →','redesign-button secondary'),"</section>"
   ].join('');
 }
+
 
 function howItWorks() {
   var stages = [
