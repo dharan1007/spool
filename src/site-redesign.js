@@ -1,4 +1,5 @@
 import { renderSitePage, SITE_PATHS } from './site-content.js';
+import { initHeroGlobe } from './hero-globe.js';
 
 const PATHS = new Set(SITE_PATHS);
 let queued = false;
@@ -106,6 +107,7 @@ function renderSite() {
       "<main class='redesign-main'>" + renderSitePage(path, context) + "</main>" +
       footer() +
       "</div>";
+    initHeroGlobe(root);
     document.title = pageTitle(path) + ' — SPOOL';
   } finally {
     rendering = false;
